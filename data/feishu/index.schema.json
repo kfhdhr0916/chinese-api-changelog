@@ -1,0 +1,275 @@
+{
+  "$defs": {
+    "ChangeEntry": {
+      "description": "单条 API 变更记录（索引 + 摘要 + 接口身份，回链官方文档，不复制全文）。",
+      "properties": {
+        "id": {
+          "description": "变更唯一 ID（基于内容 hash，稳定且唯一），格式 {platform}-{date}-{hash8}",
+          "title": "Id",
+          "type": "string"
+        },
+        "platform": {
+          "description": "平台标识",
+          "title": "Platform",
+          "type": "string"
+        },
+        "date": {
+          "description": "变更日期，格式 YYYY-MM-DD",
+          "title": "Date",
+          "type": "string"
+        },
+        "module": {
+          "description": "产品模块，如「文档」「打卡」",
+          "title": "Module",
+          "type": "string"
+        },
+        "interface_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "接口类型：服务端API / JS-SDK / 小程序 / 服务端回调；无则 null",
+          "title": "Interface Type"
+        },
+        "change_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "变更类型：新增接口 / 变更接口 / 新增事件 / 变更事件；无则 null",
+          "title": "Change Type"
+        },
+        "summary": {
+          "description": "变更摘要（一句话说明，取自官方原文）",
+          "title": "Summary",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "回链到官方 changelog 的 URL",
+          "title": "Source Url",
+          "type": "string"
+        },
+        "doc_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "官方文档 doc_id（changelog 锚点），标识「哪篇文档」；无则 null",
+          "title": "Doc Id"
+        },
+        "api_title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "接口中文名（如「获取员工打卡规则」），从官方文档目录映射；无则 null",
+          "title": "Api Title"
+        },
+        "doc_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "官方接口文档 URL（如 .../document/path/94204）；无则 null",
+          "title": "Doc Url"
+        }
+      },
+      "required": [
+        "id",
+        "platform",
+        "date",
+        "module",
+        "summary",
+        "source_url"
+      ],
+      "title": "ChangeEntry",
+      "type": "object"
+    },
+    "DocEntry": {
+      "description": "接口/文档索引条目（检索层：索引 + 摘要 + 回链官方，不复制全文）。",
+      "properties": {
+        "id": {
+          "description": "全局唯一 ID，格式 {platform}-{category}-{序号}",
+          "title": "Id",
+          "type": "string"
+        },
+        "platform": {
+          "description": "平台标识：wecom / feishu / ...",
+          "title": "Platform",
+          "type": "string"
+        },
+        "category": {
+          "description": "分类/模块，如「消息」「通讯录」",
+          "title": "Category",
+          "type": "string"
+        },
+        "title": {
+          "description": "文档/接口名，如「发送消息」",
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "description": "摘要（取自官方一句话介绍）",
+          "title": "Description",
+          "type": "string"
+        },
+        "url": {
+          "description": "官方文档 URL（飞书为 .md 纯文本版）",
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "platform",
+        "category",
+        "title",
+        "url"
+      ],
+      "title": "DocEntry",
+      "type": "object"
+    },
+    "PlatformMeta": {
+      "properties": {
+        "platform": {
+          "description": "平台标识",
+          "title": "Platform",
+          "type": "string"
+        },
+        "platform_name": {
+          "description": "平台中文名",
+          "title": "Platform Name",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "主信号源 URL",
+          "title": "Source Url",
+          "type": "string"
+        },
+        "fetched_at": {
+          "description": "数据抓取时间（快照实际抓取时刻），ISO 8601",
+          "title": "Fetched At",
+          "type": "string"
+        },
+        "generated_at": {
+          "description": "本次索引生成时间，ISO 8601",
+          "title": "Generated At",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.2",
+          "description": "schema 版本",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "doc_count": {
+          "default": 0,
+          "description": "文档索引条目数",
+          "title": "Doc Count",
+          "type": "integer"
+        },
+        "change_count": {
+          "default": 0,
+          "description": "变更记录数",
+          "title": "Change Count",
+          "type": "integer"
+        },
+        "change_stream_status": {
+          "default": "not_monitored",
+          "description": "变更流监测状态：monitored（已监测变更流）/ not_monitored（仅收录文档目录，未监测变更）",
+          "title": "Change Stream Status",
+          "type": "string"
+        },
+        "date_range_start": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "变更数据覆盖的最早日期",
+          "title": "Date Range Start"
+        },
+        "date_range_end": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "变更数据覆盖的最新日期",
+          "title": "Date Range End"
+        }
+      },
+      "required": [
+        "platform",
+        "platform_name",
+        "source_url",
+        "fetched_at",
+        "generated_at"
+      ],
+      "title": "PlatformMeta",
+      "type": "object"
+    }
+  },
+  "description": "单平台统一索引：文档索引（docs）+ 变更记录（changes）。",
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/PlatformMeta",
+      "description": "元信息"
+    },
+    "docs": {
+      "description": "接口/文档索引",
+      "items": {
+        "$ref": "#/$defs/DocEntry"
+      },
+      "title": "Docs",
+      "type": "array"
+    },
+    "changes": {
+      "description": "变更记录",
+      "items": {
+        "$ref": "#/$defs/ChangeEntry"
+      },
+      "title": "Changes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "meta"
+  ],
+  "title": "PlatformIndex",
+  "type": "object"
+}

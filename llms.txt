@@ -1,0 +1,21 @@
+# 中文技术 API 开放数据层（给 AI Agent 用）
+
+> 中文企业 API 文档的「跨平台 × 开放协议」数据层：结构化索引 + 摘要 + 回链官方，供任何 AI Agent 通过 llms.txt / MCP / 结构化 JSON 直接调用。本层只做「检索层」（索引 + 摘要 + 回链官方），不镜像、不转售官方文档全文。
+
+
+## 已接入平台
+
+- **企业微信**（变更记录 722 条） → [结构化 JSON](data/wecom/index.json)
+- **飞书**（文档索引 3165 条） → [结构化 JSON](data/feishu/index.json)
+
+## 数据入口
+
+- [data/wecom/index.json](data/wecom/index.json): 企业微信统一索引
+- [data/wecom/index.schema.json](data/wecom/index.schema.json): 统一 schema
+- [data/feishu/index.json](data/feishu/index.json): 飞书统一索引
+- [data/feishu/index.schema.json](data/feishu/index.schema.json): 统一 schema
+- [llms-full.txt](llms-full.txt): 全量数据纯文本（供 Agent 一次读全量）
+
+## MCP Server
+
+通过 MCP 协议接入本数据层（`server/mcp_server.py`）：`search_docs` 跨平台搜索接口文档；`search_changes` 查询「某接口最近改了没」；`get_latest_changes` 看最新变更；`get_stats` 看数据概览。

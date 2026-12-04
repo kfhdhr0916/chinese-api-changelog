@@ -1,0 +1,162 @@
+{
+  "10093": {
+    "doc_id": "10093",
+    "category_id": "90344",
+    "title": "获取部门列表",
+    "path": "/cgi-bin/department/list",
+    "doc_url": "https://developer.work.weixin.qq.com/document/path/90344",
+    "verified": true
+  },
+  "10076": {
+    "doc_id": "10076",
+    "category_id": "90341",
+    "title": "创建部门",
+    "path": "/cgi-bin/department/create",
+    "doc_url": "https://developer.work.weixin.qq.com/document/path/90341",
+    "verified": true
+  },
+  "10019": {
+    "doc_id": "10019",
+    "category_id": "90332",
+    "title": "读取成员",
+    "path": "/cgi-bin/user/get",
+    "doc_url": "https://developer.work.weixin.qq.com/document/path/90332",
+    "verified": true
+  },
+  "10061": {
+    "doc_id": "10061",
+    "category_id": "90336",
+    "title": "获取部门成员",
+    "path": "/cgi-bin/user/simplelist",
+    "doc_url": "https://developer.work.weixin.qq.com/document/path/90336",
+    "verified": true
+  },
+  "10018": {
+    "doc_id": "10018",
+    "category_id": "90331",
+    "title": "创建成员",
+    "path": "/cgi-bin/user/create",
+    "doc_url": "https://developer.work.weixin.qq.com/document/path/90331",
+    "verified": true
+  },
+  "14631": {
+    "doc_id": "14631",
+    "category_id": "94204",
+    "title": "获取员工打卡规则",
+    "path": "/cgi-bin/checkin/getcheckinoption",
+    "doc_url": "https://developer.work.weixin.qq.com/document/path/94204",
+    "verified": true
+  },
+  "14630": {
+    "doc_id": "14630",
+    "category_id": "94205",
+    "title": "获取打卡记录数据",
+    "path": "/cgi-bin/checkin/getcheckindata",
+    "doc_url": "https://developer.work.weixin.qq.com/document/path/94205",
+    "verified": true
+  },
+  "25689": {
+    "doc_id": "25689",
+    "category_id": "94206",
+    "title": "获取打卡日报数据",
+    "path": "/cgi-bin/checkin/getcheckin_daydata",
+    "doc_url": "https://developer.work.weixin.qq.com/document/path/94206",
+    "verified": true
+  },
+  "25798": {
+    "doc_id": "25798",
+    "category_id": "94207",
+    "title": "获取打卡月报数据",
+    "path": "/cgi-bin/checkin/getcheckin_monthdata",
+    "doc_url": "https://developer.work.weixin.qq.com/document/path/94207",
+    "verified": true
+  },
+  "25721": {
+    "doc_id": "25721",
+    "category_id": "94208",
+    "title": "获取打卡人员排班信息",
+    "path": "/cgi-bin/checkin/getcheckinschedulist",
+    "doc_url": "https://developer.work.weixin.qq.com/document/path/94208",
+    "verified": true
+  },
+  "15836": {
+    "doc_id": "15836",
+    "category_id": "92698",
+    "title": "创建企业群发",
+    "path": "/cgi-bin/externalcontact/add_msg_template",
+    "doc_url": "https://developer.work.weixin.qq.com/document/path/92698",
+    "verified": true
+  },
+  "16489": {
+    "doc_id": "16489",
+    "category_id": "92599",
+    "title": "发送新客户欢迎语",
+    "path": "/cgi-bin/externalcontact/send_welcome_msg",
+    "doc_url": "https://developer.work.weixin.qq.com/document/path/92599",
+    "verified": true
+  },
+  "44255": {
+    "doc_id": "44255",
+    "category_id": "97613",
+    "title": "提醒成员群发",
+    "path": "/cgi-bin/externalcontact/remind_groupmsg_send",
+    "doc_url": "https://developer.work.weixin.qq.com/document/path/97613",
+    "verified": true
+  },
+  "25245": {
+    "doc_id": "25245",
+    "category_id": "93706",
+    "title": "创建预约会议",
+    "path": "/cgi-bin/meeting/create",
+    "doc_url": "https://developer.work.weixin.qq.com/document/path/93706",
+    "verified": true
+  },
+  "25246": {
+    "doc_id": "25246",
+    "category_id": "93708",
+    "title": "获取会议详情",
+    "path": "/cgi-bin/meeting/get_info",
+    "doc_url": "https://developer.work.weixin.qq.com/document/path/93708",
+    "verified": true
+  },
+  "25248": {
+    "doc_id": "25248",
+    "category_id": "93709",
+    "title": "取消预约会议",
+    "path": "/cgi-bin/meeting/cancel",
+    "doc_url": "https://developer.work.weixin.qq.com/document/path/93709",
+    "verified": true
+  },
+  "26903": {
+    "doc_id": "26903",
+    "category_id": "93703",
+    "title": "创建日程",
+    "path": "/cgi-bin/oa/schedule/add",
+    "doc_url": "https://developer.work.weixin.qq.com/document/path/93703",
+    "verified": true
+  },
+  "44571": {
+    "doc_id": "44571",
+    "category_id": "97798",
+    "title": "获取日程详情",
+    "path": "/cgi-bin/oa/schedule/get",
+    "doc_url": "https://developer.work.weixin.qq.com/document/path/97798",
+    "verified": true
+  },
+  "26911": {
+    "doc_id": "26911",
+    "category_id": "95857",
+    "title": "新建空间",
+    "path": "/cgi-bin/wedrive/space_create",
+    "doc_url": "https://developer.work.weixin.qq.com/document/path/95857",
+    "verified": true
+  },
+  "26913": {
+    "doc_id": "26913",
+    "category_id": "95859",
+    "title": "获取文件列表",
+    "path": "/cgi-bin/wedrive/file_list",
+    "doc_url": "https://developer.work.weixin.qq.com/document/path/95859",
+    "verified": true
+  }
+}
