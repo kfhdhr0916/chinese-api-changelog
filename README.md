@@ -2,7 +2,7 @@
 
 **给 AI 编程助手用的中文 API 索引** —— 通过 MCP 查询企业微信 API 变更记录、检索飞书开放平台文档，结果可回溯到官方来源。
 
-大模型训练数据有截止时间，不知道中文技术 API 的最新变更（比如某个字段从 `string` 改成 `int`、分页参数格式变了），AI Agent 帮开发者写企业集成代码时，会生成过时甚至不存在的 API 调用。本项目把「API 文档的变更」做成 Agent 能查、能订阅的开放数据层（Web4.0 / agent-native）。
+大模型训练数据有截止时间，不知道中文技术 API 的最新变更（比如某个字段从 `string` 改成 `int`、分页参数格式变了），AI Agent 帮开发者写企业集成代码时，会生成过时甚至不存在的 API 调用。本项目把「API 文档的变更」做成 Agent 能查、能核对的开放数据层（Web4.0 / agent-native）。
 
 > 数据不复制全文，只做**结构化索引 + 摘要 + 官方回链**，Agent 查完回到官方原文核对。
 
@@ -30,18 +30,20 @@
 
 | 平台 | 数据 | 说明 |
 |------|------|------|
-| 企业微信 | **722 条 API 变更记录**（2021-06 ~ 2026-10） | 自抓官方 changelog，含接口中文名 / 调用路径 / doc_id / 官方回链 |
-| 飞书 | **3165 条接口/文档索引**（52 分类） | 接入官方 `open.feishu.cn/llms.txt` 开放能力 |
+| 企业微信 | **722 条 API 变更记录**（2021-06-03 ~ 2026-10-19） | 自抓官方 changelog，含接口中文名 / 调用路径 / doc_id / 官方回链；已监测变更流 |
+| 飞书 | **3165 条接口/文档索引**（52 分类） | 接入官方 `open.feishu.cn/llms.txt` 开放能力；**仅收录文档索引，未监测变更** |
 
 两类数据要区分：**企业微信是「变更流」（哪个接口最近改了）**，**飞书是「文档索引」（有哪些文档、在哪）**。变更流是本项目的核心价值。
 
-## 核心价值：变更流 + Breaking 预警
+> **当前更新方式（如实说明）**：索引由离线解析引擎按需生成，更新需手动触发 `python -m src.cn_api_data.generate --fetch`。**尚未部署每日定时任务，也未提供订阅推送**；下方表格中时间范围是已收录数据的覆盖区间，不代表持续同步到今天。
 
-最值钱的产出不是全量文档镜像，而是**变更流**——让 Agent 知道「今天哪个接口变了、会不会影响代码」：
+## 核心价值：变更流（含规划中的 Breaking 预警）
 
-- 每天增量更新，字段级变更（`string` → `int` 这类）不需要秒级，每天足够；
-- 官方 breaking change 会提前预告，据此做预警；
-- Agent 写集成代码前先查「这个接口最近改没改」，避免生成过时调用。
+最值钱的产出不是全量文档镜像，而是**变更流**——让 Agent 知道「哪个接口改了、会不会影响代码」：
+
+- 按快照增量生成（当前为手动触发，非每日自动）；字段级变更（`string` → `int` 这类）不需要秒级；
+- Agent 写集成代码前先查「这个接口最近改没改」，避免生成过时调用；
+- Breaking change 预警、订阅推送仍在 Roadmap 规划中，**当前尚未提供**。
 
 对比一下「直接查官方」vs「先用本项目查再核对」：官方 changelog 页面原始 HTML 约 **1.8 MB**，Agent 得完整下载并解析 722 条再肉眼定位；本项目一次 MCP 调用 **约 14 ms** 直接返回该接口的 3 条结构化变更 + 官方回链，再点链接核对原文即可。
 
@@ -72,6 +74,9 @@ python server/mcp_server.py
 
 # 3. 端到端冒烟测试
 python tests/test_e2e.py
+
+# 4. 批量接口清单排查（详见下方「批量接口清单排查」）
+python server/batch_report.py examples/sample_paths.txt -o examples/sample_report.md --raw-out examples/sample_raw.json
 ```
 
 MCP 客户端配置示例（Claude Desktop / Cursor / WorkBuddy）：
@@ -109,18 +114,48 @@ getcheckinoption                    → 等价
 
 路径映射数据在 `data/wecom/api_paths.json`（`doc_id → 接口中文名 / 调用路径 / 官方文档 URL`）。
 
+## 批量接口清单排查（企业微信试用）
+
+给维护企业微信集成的开发者用：一次提交多条接口路径，拿到一份看得懂、能核对的中文 Markdown 报告。
+
+**可复制运行命令**（拿到客户的接口清单后，把 `清单.txt` 换成你的文件路径即可）：
+
+```bash
+python server/batch_report.py 清单.txt -o 排查报告.md --raw-out 原始结果.json
+```
+
+- 输入文件：每行一条接口路径，接受纯路径（`/cgi-bin/checkin/getcheckinoption`）或完整 URL（含 `access_token` 的查询串会被**自动剔除**，不会进入报告或日志）。
+- `--raw-out`（可选但建议）：保留每条接口的原始查询 JSON，用于补充映射前后对比覆盖率。
+- 报告分三类清楚呈现：**① 查到变更**（接口名 / 变更日期 / 摘要 / 官方回链）、**② 路径已识别但当前索引未收录变更**、**③ 路径尚未映射**；开头标明数据覆盖时间与「最近一次成功核对官方来源的时间」（无核对记录时如实写「未知」）。
+- 示例：清单 `examples/sample_paths.txt`、报告 `examples/sample_report.md`、原始结果 `examples/sample_raw.json`（覆盖上述三类，并演示带 `access_token` 的 URL 剔除）。
+
+**拿到真实清单后的覆盖率流程**：
+
+```bash
+# 1) 第一次查询：保留原始结果作为基线
+python server/batch_report.py 客户清单.txt -o 首次报告.md --raw-out 首次原始结果.json
+# 2) 针对报告第三类「尚未映射」的路径，补充 data/wecom/api_paths.json 的映射
+# 3) 重新生成，对比首次原始结果.json，衡量当前版本实际覆盖率
+python server/batch_report.py 客户清单.txt -o 复核报告.md --raw-out 复核原始结果.json
+```
+
 ## 目录结构
 
 ```
 server/mcp_server.py       # FastMCP server（跨平台，Agent 主入口）
+server/batch_report.py     # 批量接口清单排查 CLI（复用 search_changes，输出中文报告）
 data/wecom/
   index.json               # 企业微信统一索引（722 条变更）
   index.schema.json        # PlatformIndex JSON Schema
   api_paths.json           # 20 个接口的调用路径映射（试点）
 data/feishu/index.json     # 飞书统一索引（3165 条文档）
 data/feishu/index.schema.json
+examples/
+  sample_paths.txt         # 批量清单样本（含三类结果 + 带 token 的 URL）
+  sample_report.md         # 示例报告
+  sample_raw.json          # 示例原始结果（用于覆盖率对比）
 llms.txt / llms-full.txt   # 开放标准，供 Agent 直接读
-tests/                     # 回归测试 + 端到端冒烟测试
+tests/                     # 回归 + MCP 壳 + 批量报告 + 端到端测试
 docs/index.html            # landing（给人看的薄壳）
 ```
 
@@ -137,6 +172,7 @@ docs/index.html            # landing（给人看的薄壳）
 - [x] 企业微信 changelog 抓取 + 解析 + 结构化 JSON + llms.txt + MCP（MVP）
 - [x] 飞书：接入官方 llms.txt，映射到统一 schema（验证「接官方开放能力」路径）
 - [x] 企业微信 20 个真实接口调用路径试点（按路径 / 中文名 / 短名查询变更）
+- [x] 批量接口清单排查报告（一次多条路径、凭据剔除、三类结果、原始结果留档）
 - [ ] 复制自抓管道到钉钉、微信小程序、拼多多等
 - [ ] 订阅推送接入 + 全量文档 diff（捕捉 changelog 漏记的字段级变化）
 - [ ] Breaking change 预警

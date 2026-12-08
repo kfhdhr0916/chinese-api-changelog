@@ -1,0 +1,13 @@
+# 企业微信接口清单样本（每行一条路径）
+# 支持纯路径，也支持完整 URL（查询参数会被自动剔除，access_token 不会进入报告）
+# ① 查到变更
+/cgi-bin/checkin/getcheckinoption
+/cgi-bin/oa/schedule/add
+# ② 路径已识别，但当前索引未收录变更
+/cgi-bin/checkin/getcheckinschedulist
+/cgi-bin/meeting/cancel
+# ③ 路径尚未映射
+/cgi-bin/nonexistent/foo
+/cgi-bin/应变接口/未知
+# 完整 URL（含 access_token，演示剔除）
+https://qyapi.weixin.qq.com/cgi-bin/department/list?access_token=SECRET_TOKEN_SHOULD_NOT_APPEAR&debug=1

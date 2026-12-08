@@ -1,0 +1,340 @@
+{
+  "generated_at": "2026-12-08T19:40:48+08:00",
+  "index_meta": {
+    "platform": "wecom",
+    "platform_name": "企业微信",
+    "source_url": "https://developer.work.weixin.qq.com/document/path/93262",
+    "fetched_at": "2026-12-04T22:55:31.495830+08:00",
+    "generated_at": "2026-12-04T23:55:06.259059+08:00",
+    "schema_version": "1.2",
+    "doc_count": 0,
+    "change_count": 722,
+    "change_stream_status": "monitored",
+    "date_range_start": "2021-06-03",
+    "date_range_end": "2026-10-19"
+  },
+  "records": [
+    {
+      "path": "/cgi-bin/checkin/getcheckinoption",
+      "status": "changed",
+      "status_label": "查到变更",
+      "api_title": "获取员工打卡规则",
+      "total_matches": 3,
+      "query_result": {
+        "total_matches": 3,
+        "returned": 3,
+        "results": [
+          {
+            "id": "wecom-2025-11-18-acc7d199",
+            "platform": "wecom",
+            "date": "2025-11-18",
+            "module": "打卡",
+            "interface_type": "服务端API",
+            "change_type": "变更接口",
+            "summary": "获取员工打卡规则接口，新增返回大小周规则",
+            "source_url": "https://developer.work.weixin.qq.com/document/path/93262#14631",
+            "doc_id": "14631",
+            "api_title": "获取员工打卡规则",
+            "doc_url": "https://developer.work.weixin.qq.com/document/path/94204",
+            "path": "/cgi-bin/checkin/getcheckinoption"
+          },
+          {
+            "id": "wecom-2024-07-26-f5ec77b7",
+            "platform": "wecom",
+            "date": "2024-07-26",
+            "module": "打卡",
+            "interface_type": "服务端API",
+            "change_type": "变更接口",
+            "summary": "获取员工打卡规则接口，新增是否开启审批打卡字段",
+            "source_url": "https://developer.work.weixin.qq.com/document/path/93262#14631",
+            "doc_id": "14631",
+            "api_title": "获取员工打卡规则",
+            "doc_url": "https://developer.work.weixin.qq.com/document/path/94204",
+            "path": "/cgi-bin/checkin/getcheckinoption"
+          },
+          {
+            "id": "wecom-2023-12-21-ac63bcd5",
+            "platform": "wecom",
+            "date": "2023-12-21",
+            "module": "打卡",
+            "interface_type": "服务端API",
+            "change_type": "变更接口",
+            "summary": "获取员工打卡规则，自由上下班规则支持跨天、加班以及工作时长的设置",
+            "source_url": "https://developer.work.weixin.qq.com/document/path/93262#14631",
+            "doc_id": "14631",
+            "api_title": "获取员工打卡规则",
+            "doc_url": "https://developer.work.weixin.qq.com/document/path/94204",
+            "path": "/cgi-bin/checkin/getcheckinoption"
+          }
+        ],
+        "query": "/cgi-bin/checkin/getcheckinoption",
+        "platform": "wecom",
+        "module": null
+      }
+    },
+    {
+      "path": "/cgi-bin/oa/schedule/add",
+      "status": "changed",
+      "status_label": "查到变更",
+      "api_title": "创建日程",
+      "total_matches": 8,
+      "query_result": {
+        "total_matches": 8,
+        "returned": 8,
+        "results": [
+          {
+            "id": "wecom-2023-08-02-8a6684aa",
+            "platform": "wecom",
+            "date": "2023-08-02",
+            "module": "日程",
+            "interface_type": "服务端API",
+            "change_type": "变更接口",
+            "summary": "创建日程，支持设置为全天日程，以及多次提醒",
+            "source_url": "https://developer.work.weixin.qq.com/document/path/93262#26903",
+            "doc_id": "26903",
+            "api_title": "创建日程",
+            "doc_url": "https://developer.work.weixin.qq.com/document/path/93730",
+            "path": "/cgi-bin/oa/schedule/add"
+          },
+          {
+            "id": "wecom-2023-05-19-f4859df2",
+            "platform": "wecom",
+            "date": "2023-05-19",
+            "module": "日程",
+            "interface_type": "服务端API",
+            "change_type": "变更接口",
+            "summary": "日程参与者上限提升至1000人，日程描述上限提升至1000个字符",
+            "source_url": "https://developer.work.weixin.qq.com/document/path/93262#26903",
+            "doc_id": "26903",
+            "api_title": "创建日程",
+            "doc_url": "https://developer.work.weixin.qq.com/document/path/93730",
+            "path": "/cgi-bin/oa/schedule/add"
+          },
+          {
+            "id": "wecom-2022-12-01-a12da858",
+            "platform": "wecom",
+            "date": "2022-12-01",
+            "module": "办公能力",
+            "interface_type": "服务端API",
+            "change_type": "变更接口",
+            "summary": "新增日程管理员，不再支持组织者相关字段，不再支持发起群聊、非参与者主动加入日程",
+            "source_url": "https://developer.work.weixin.qq.com/document/path/93262#26903",
+            "doc_id": "26903",
+            "api_title": "创建日程",
+            "doc_url": "https://developer.work.weixin.qq.com/document/path/93730",
+            "path": "/cgi-bin/oa/schedule/add"
+          },
+          {
+            "id": "wecom-2022-10-09-0223763f",
+            "platform": "wecom",
+            "date": "2022-10-09",
+            "module": "效率工具",
+            "interface_type": "服务端API",
+            "change_type": "变更接口",
+            "summary": "支持使用op_mode和op_start_time来更新和修改重复日程",
+            "source_url": "https://developer.work.weixin.qq.com/document/path/93262#26903/更新日程",
+            "doc_id": "26903",
+            "api_title": "创建日程",
+            "doc_url": "https://developer.work.weixin.qq.com/document/path/93730",
+            "path": "/cgi-bin/oa/schedule/add"
+          },
+          {
+            "id": "wecom-2022-10-09-68a03c1f",
+            "platform": "wecom",
+            "date": "2022-10-09",
+            "module": "效率工具",
+            "interface_type": "服务端API",
+            "change_type": "变更接口",
+            "summary": "支持设置仅日程组织人可创建群聊，从而避免参与人误操作创建群聊",
+            "source_url": "https://developer.work.weixin.qq.com/document/path/93262#26903",
+            "doc_id": "26903",
+            "api_title": "创建日程",
+            "doc_url": "https://developer.work.weixin.qq.com/document/path/93730",
+            "path": "/cgi-bin/oa/schedule/add"
+          },
+          {
+            "id": "wecom-2022-03-12-57466079",
+            "platform": "wecom",
+            "date": "2022-03-12",
+            "module": "OA",
+            "interface_type": "服务端API",
+            "change_type": "变更接口",
+            "summary": "更新日程接口，支持传入skip_attendees参数，以避免覆盖参与者列表",
+            "source_url": "https://developer.work.weixin.qq.com/document/path/93262#26903/更新日程",
+            "doc_id": "26903",
+            "api_title": "创建日程",
+            "doc_url": "https://developer.work.weixin.qq.com/document/path/93730",
+            "path": "/cgi-bin/oa/schedule/add"
+          },
+          {
+            "id": "wecom-2022-01-10-5e1b4553",
+            "platform": "wecom",
+            "date": "2022-01-10",
+            "module": "效率工具",
+            "interface_type": "服务端API",
+            "change_type": "新增接口",
+            "summary": "可以增加日程的参与者",
+            "source_url": "https://developer.work.weixin.qq.com/document/path/93262#26903/新增日程参与者",
+            "doc_id": "26903",
+            "api_title": "创建日程",
+            "doc_url": "https://developer.work.weixin.qq.com/document/path/93730",
+            "path": "/cgi-bin/oa/schedule/add"
+          },
+          {
+            "id": "wecom-2022-01-10-8f1fc5eb",
+            "platform": "wecom",
+            "date": "2022-01-10",
+            "module": "效率工具",
+            "interface_type": "服务端API",
+            "change_type": "新增接口",
+            "summary": "可以删除日程的部分参与者",
+            "source_url": "https://developer.work.weixin.qq.com/document/path/93262#26903/删除日程参与者",
+            "doc_id": "26903",
+            "api_title": "创建日程",
+            "doc_url": "https://developer.work.weixin.qq.com/document/path/93730",
+            "path": "/cgi-bin/oa/schedule/add"
+          }
+        ],
+        "query": "/cgi-bin/oa/schedule/add",
+        "platform": "wecom",
+        "module": null
+      }
+    },
+    {
+      "path": "/cgi-bin/checkin/getcheckinschedulist",
+      "status": "no_changes",
+      "status_label": "路径已识别，但当前索引未收录变更",
+      "api_title": "获取打卡人员排班信息",
+      "total_matches": 0,
+      "query_result": {
+        "total_matches": 0,
+        "returned": 0,
+        "results": [],
+        "query": "/cgi-bin/checkin/getcheckinschedulist",
+        "platform": "wecom",
+        "module": null,
+        "diagnosis": {
+          "status": "confirmed_interface_no_changes",
+          "message": "已确认接口身份，但当前索引中无该接口的变更记录（可能确实从未变更，或尚未收录其变更）。",
+          "interfaces": [
+            {
+              "doc_id": "25721",
+              "title": "获取打卡人员排班信息",
+              "path": "/cgi-bin/checkin/getcheckinschedulist",
+              "doc_url": "https://developer.work.weixin.qq.com/document/path/94208"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "/cgi-bin/meeting/cancel",
+      "status": "no_changes",
+      "status_label": "路径已识别，但当前索引未收录变更",
+      "api_title": "取消预约会议",
+      "total_matches": 0,
+      "query_result": {
+        "total_matches": 0,
+        "returned": 0,
+        "results": [],
+        "query": "/cgi-bin/meeting/cancel",
+        "platform": "wecom",
+        "module": null,
+        "diagnosis": {
+          "status": "confirmed_interface_no_changes",
+          "message": "已确认接口身份，但当前索引中无该接口的变更记录（可能确实从未变更，或尚未收录其变更）。",
+          "interfaces": [
+            {
+              "doc_id": "25248",
+              "title": "取消预约会议",
+              "path": "/cgi-bin/meeting/cancel",
+              "doc_url": "https://developer.work.weixin.qq.com/document/path/93709"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "/cgi-bin/nonexistent/foo",
+      "status": "unmapped",
+      "status_label": "路径尚未映射",
+      "api_title": null,
+      "total_matches": 0,
+      "query_result": {
+        "total_matches": 0,
+        "returned": 0,
+        "results": [],
+        "query": "/cgi-bin/nonexistent/foo",
+        "platform": "wecom",
+        "module": null,
+        "diagnosis": {
+          "status": "path_not_mapped",
+          "message": "该调用路径尚未建立接口映射（可能不是已收录接口，或接口名与路径映射尚未生成）。"
+        }
+      }
+    },
+    {
+      "path": "/cgi-bin/应变接口/未知",
+      "status": "unmapped",
+      "status_label": "路径尚未映射",
+      "api_title": null,
+      "total_matches": 0,
+      "query_result": {
+        "total_matches": 0,
+        "returned": 0,
+        "results": [],
+        "query": "/cgi-bin/应变接口/未知",
+        "platform": "wecom",
+        "module": null,
+        "diagnosis": {
+          "status": "path_not_mapped",
+          "message": "该调用路径尚未建立接口映射（可能不是已收录接口，或接口名与路径映射尚未生成）。"
+        }
+      }
+    },
+    {
+      "path": "/cgi-bin/department/list",
+      "status": "changed",
+      "status_label": "查到变更",
+      "api_title": "获取部门列表",
+      "total_matches": 2,
+      "query_result": {
+        "total_matches": 2,
+        "returned": 2,
+        "results": [
+          {
+            "id": "wecom-2021-11-19-ea2e5fff",
+            "platform": "wecom",
+            "date": "2021-11-19",
+            "module": "企业通讯录",
+            "interface_type": "服务端API",
+            "change_type": "变更接口",
+            "summary": "获取部门列表接口，返回“部门负责人”",
+            "source_url": "https://developer.work.weixin.qq.com/document/path/93262#10093",
+            "doc_id": "10093",
+            "api_title": "获取部门列表",
+            "doc_url": "https://developer.work.weixin.qq.com/document/path/90138",
+            "path": "/cgi-bin/department/list"
+          },
+          {
+            "id": "wecom-2021-08-18-4d2c059e",
+            "platform": "wecom",
+            "date": "2021-08-18",
+            "module": "自建应用代开发",
+            "interface_type": "服务端API",
+            "change_type": "新增接口",
+            "summary": "获取部门列表，增加敏感字段授权",
+            "source_url": "https://developer.work.weixin.qq.com/document/path/93262#10093",
+            "doc_id": "10093",
+            "api_title": "获取部门列表",
+            "doc_url": "https://developer.work.weixin.qq.com/document/path/90138",
+            "path": "/cgi-bin/department/list"
+          }
+        ],
+        "query": "/cgi-bin/department/list",
+        "platform": "wecom",
+        "module": null
+      }
+    }
+  ]
+}
