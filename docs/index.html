@@ -115,7 +115,7 @@
 
 <div class="hero">
   <div class="wrap">
-    <div class="badge">Web4.0 · agent-native 数据层</div>
+    <div class="badge">V0.2.0 · 150 个企业微信接口已确认 · 数据健康查询</div>
     <h1>中文 API 变更索引<br><span class="grad">企业微信变更查询 · 飞书文档检索（MCP）</span></h1>
     <p class="sub">
       Agent 帮你写企业集成代码前，先查「这个接口最近改没改」。大模型不知道钉钉、飞书、
@@ -127,7 +127,7 @@
     </div>
     <div class="cta">
       <a class="btn btn-primary" href="#access">接入 Agent</a>
-      <a class="btn btn-ghost" href="https://github.com" target="_blank">GitHub（即将开源）</a>
+      <a class="btn btn-ghost" href="https://github.com/kfhdhr0916/chinese-api-changelog" target="_blank">GitHub 仓库</a>
     </div>
   </div>
 </div>
@@ -140,7 +140,7 @@
       <div class="card">
         <div class="tag">MCP</div>
         <h3>MCP server</h3>
-        <p>Agent 主入口。接入 Claude、Cursor、WorkBuddy 后，直接问「XX 接口最近改了没」。</p>
+        <p>Agent 主入口。接入 Claude、Cursor、WorkBuddy 后，直接问「XX 接口最近改了没」，也可调用 get_data_health 判断数据是否可靠、及时。</p>
       </div>
       <div class="card">
         <div class="tag">开放标准</div>
@@ -148,16 +148,16 @@
         <p>遵循 llmstxt.org 标准，任何支持 llms.txt 的 Agent 一行接入，无需额外工具。</p>
       </div>
       <div class="card">
-        <div class="tag">REST / JSON</div>
+        <div class="tag">JSON / Schema</div>
         <h3>结构化 JSON + Schema</h3>
-        <p>带 JSON Schema 的版本化索引，程序、脚本、RAG 管道直接拉取。</p>
+        <p>带版本、检查时间与完整性提示的索引，程序、脚本、RAG 管道直接读取。</p>
       </div>
     </div>
     <div class="stat" style="margin-top:48px;">
-      <div><div class="n">722</div><div class="l">企业微信变更记录（变更流）</div></div>
-      <div><div class="n">3057</div><div class="l">飞书接口/文档索引</div></div>
-      <div><div class="n">2</div><div class="l">已接入平台</div></div>
-      <div><div class="n">每日</div><div class="l">增量更新节奏</div></div>
+      <div><div class="n">722</div><div class="l">企业微信变更记录</div></div>
+      <div><div class="n">150</div><div class="l">官方文档确认接口路径</div></div>
+      <div><div class="n">3165</div><div class="l">飞书文档索引（不监测变更）</div></div>
+      <div><div class="n">03:00</div><div class="l">每日更新配置（尚未启用）</div></div>
     </div>
   </div>
 </section>

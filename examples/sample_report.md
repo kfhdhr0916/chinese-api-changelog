@@ -5,9 +5,9 @@
 ## 数据说明
 
 - 数据覆盖时间：2021-06-03 ~ 2026-10-19（索引收录的变更日期范围）
-- 数据抓取时间：2026-12-04T22:55:31.495830+08:00（官方 changelog 快照抓取时刻）
-- 索引生成时间：2026-12-04T23:55:06.259059+08:00
-- 最近一次成功核对官方来源的时间：**未知**。当前索引仅记录数据抓取与生成时刻，未记录独立的官方来源核对动作；下方每条结论均给出官方回链，供逐条人工核对。
+- 数据抓取时间：2026-12-12T23:56:23.212435+08:00（官方 changelog 快照抓取时刻）
+- 索引生成时间：2026-12-12T23:56:23.219056+08:00
+- 最近一次成功检查官方来源的时间：2026-12-12T23:56:23.212435+08:00
 - 数据来源：https://developer.work.weixin.qq.com/document/path/93262
 
 本次共查询 **7** 条接口：查到变更 3 条 · 路径已识别但索引未收录 2 条 · 路径尚未映射 2 条。
@@ -24,9 +24,9 @@
 
 | 日期 | 变更类型 | 摘要 | 官方出处 |
 |------|----------|------|----------|
-| 2025-11-18 | 变更接口 | 获取员工打卡规则接口，新增返回大小周规则 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262#14631) |
-| 2024-07-26 | 变更接口 | 获取员工打卡规则接口，新增是否开启审批打卡字段 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262#14631) |
-| 2023-12-21 | 变更接口 | 获取员工打卡规则，自由上下班规则支持跨天、加班以及工作时长的设置 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262#14631) |
+| 2025-11-18 | 变更接口 | 获取员工打卡规则接口，新增返回大小周规则 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262) |
+| 2024-07-26 | 变更接口 | 获取员工打卡规则接口，新增是否开启审批打卡字段 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262) |
+| 2023-12-21 | 变更接口 | 获取员工打卡规则，自由上下班规则支持跨天、加班以及工作时长的设置 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262) |
 
 ### 1.2 `/cgi-bin/oa/schedule/add`
 
@@ -36,14 +36,14 @@
 
 | 日期 | 变更类型 | 摘要 | 官方出处 |
 |------|----------|------|----------|
-| 2023-08-02 | 变更接口 | 创建日程，支持设置为全天日程，以及多次提醒 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262#26903) |
-| 2023-05-19 | 变更接口 | 日程参与者上限提升至1000人，日程描述上限提升至1000个字符 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262#26903) |
-| 2022-12-01 | 变更接口 | 新增日程管理员，不再支持组织者相关字段，不再支持发起群聊、非参与者主动加入日程 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262#26903) |
-| 2022-10-09 | 变更接口 | 支持使用op_mode和op_start_time来更新和修改重复日程 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262#26903/更新日程) |
-| 2022-10-09 | 变更接口 | 支持设置仅日程组织人可创建群聊，从而避免参与人误操作创建群聊 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262#26903) |
-| 2022-03-12 | 变更接口 | 更新日程接口，支持传入skip_attendees参数，以避免覆盖参与者列表 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262#26903/更新日程) |
-| 2022-01-10 | 新增接口 | 可以增加日程的参与者 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262#26903/新增日程参与者) |
-| 2022-01-10 | 新增接口 | 可以删除日程的部分参与者 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262#26903/删除日程参与者) |
+| 2023-08-02 | 变更接口 | 创建日程，支持设置为全天日程，以及多次提醒 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262) |
+| 2023-05-19 | 变更接口 | 日程参与者上限提升至1000人，日程描述上限提升至1000个字符 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262) |
+| 2022-12-01 | 变更接口 | 新增日程管理员，不再支持组织者相关字段，不再支持发起群聊、非参与者主动加入日程 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262) |
+| 2022-10-09 | 变更接口 | 支持设置仅日程组织人可创建群聊，从而避免参与人误操作创建群聊 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262) |
+| 2022-10-09 | 变更接口 | 支持使用op_mode和op_start_time来更新和修改重复日程 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262) |
+| 2022-03-12 | 变更接口 | 更新日程接口，支持传入skip_attendees参数，以避免覆盖参与者列表 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262) |
+| 2022-01-10 | 新增接口 | 可以删除日程的部分参与者 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262) |
+| 2022-01-10 | 新增接口 | 可以增加日程的参与者 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262) |
 
 ### 1.3 `/cgi-bin/department/list`
 
@@ -53,8 +53,8 @@
 
 | 日期 | 变更类型 | 摘要 | 官方出处 |
 |------|----------|------|----------|
-| 2021-11-19 | 变更接口 | 获取部门列表接口，返回“部门负责人” | [官方原文](https://developer.work.weixin.qq.com/document/path/93262#10093) |
-| 2021-08-18 | 新增接口 | 获取部门列表，增加敏感字段授权 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262#10093) |
+| 2021-11-19 | 变更接口 | 获取部门列表接口，返回“部门负责人” | [官方原文](https://developer.work.weixin.qq.com/document/path/93262) |
+| 2021-08-18 | 新增接口 | 获取部门列表，增加敏感字段授权 | [官方原文](https://developer.work.weixin.qq.com/document/path/93262) |
 
 ## 二、路径已识别，但当前索引未收录变更（2）
 

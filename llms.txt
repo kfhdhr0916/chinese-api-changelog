@@ -5,8 +5,8 @@
 
 ## 已接入平台
 
-- **企业微信**（变更记录 722 条） → [结构化 JSON](data/wecom/index.json)
-- **飞书**（文档索引 3165 条） → [结构化 JSON](data/feishu/index.json)
+- **企业微信**（变更记录 722 条，已确认调用路径 150 个），支持变更查询，最近检查 2026-12-12T23:56:23.212435+08:00 → [结构化 JSON](data/wecom/index.json)
+- **飞书**（文档索引 3165 条），仅文档检索，未监测变更，最近检查 2026-12-13T00:10:32.279435+08:00 → [结构化 JSON](data/feishu/index.json)
 
 ## 数据入口
 
@@ -18,4 +18,4 @@
 
 ## MCP Server
 
-通过 MCP 协议接入本数据层（`server/mcp_server.py`）：`search_docs` 跨平台搜索接口文档；`search_changes` 查询「某接口最近改了没」；`get_latest_changes` 看最新变更；`get_stats` 看数据概览。
+通过 MCP 协议接入本数据层（`server/mcp_server.py`）：`search_docs` 跨平台搜索接口文档；`search_changes` 查询「某接口最近改了没」；`get_latest_changes` 看最新变更；`get_stats` 看数据概览；`get_data_health` 查询时效性、更新失败与完整性。

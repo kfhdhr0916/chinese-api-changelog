@@ -30,14 +30,14 @@
 
 | 平台 | 已实现能力 | 数据范围 |
 |------|-----------|----------|
-| 企业微信 | **按调用路径查 API 更新日志**：接口名 / 变更日期 / 摘要 / 官方出处；批量清单排查 | 722 条变更（2021-06-03 ~ 2026-10-19）；**调用路径映射当前覆盖 20 个接口**（通讯录 5、打卡 5、客户联系 3、会议 3、日程 2、微盘 2） |
+| 企业微信 | **按调用路径查 API 更新日志**：接口名 / 变更日期 / 摘要 / 官方出处；批量清单排查；数据健康查询 | 722 条变更（2021-06-03 ~ 2026-10-19）；**150 个接口已用官方文档确认调用路径**，每条路径唯一 |
 | 飞书 | **文档检索**：按关键词找到接口/文档的官方入口 | 3165 条文档索引（52 分类）；**未收录变更记录，不支持按路径查变更** |
 
-- **企业微信路径映射只覆盖上表 20 个接口**（清单见 `data/wecom/api_paths.json`）。这 20 个接口可以输入 `/cgi-bin/...` 路径直接查变更；其它路径会明确返回「路径尚未映射」，可补映射后再查——不是静默返回空。
+- **企业微信路径映射覆盖 150 个已确认接口**（清单见 `data/wecom/api_paths.json`，仅 `verified=true` 条目参与精确路径匹配）。这些接口可以输入 `/cgi-bin/...` 路径直接查变更；其它路径会明确返回「路径尚未映射」，不会静默返回空。未核实候选不会冒充已覆盖接口。
 - **飞书已支持的是文档检索**（`search_docs`）：告诉你某个 API 有哪些文档、官方链接在哪；**飞书不监测变更流**，无法回答「这个接口改过哪些字段」。
 - 两类数据别混用：企业微信 = 变更流（哪个接口最近改了），飞书 = 文档索引（有哪些文档、在哪）。
 
-> **当前更新方式（如实说明）**：索引由离线解析引擎按需生成，更新需手动触发 `python -m src.cn_api_data.generate --fetch`。**尚未部署每日定时任务，也未提供订阅推送**；下方表格中时间范围是已收录数据的覆盖区间，不代表持续同步到今天。
+> **当前更新方式（V0.2）**：维护者私有管道支持企业微信更新日志检查、飞书 llms.txt 分类更新、内容 diff、失败保护和原子发布；每日北京时间 03:00 的 Windows 任务计划/macOS launchd 配置已提供。**本轮已实际手动运行成功，但尚未启用系统定时任务，也未提供订阅推送**。公开仓库只包含预生成索引与查询工具，不包含抓取引擎或原始缓存。数据覆盖区间、最近成功检查时间与最新变更日期分别记录，不能混为一谈。
 
 ## 核心价值：变更流（含规划中的 Breaking 预警）
 
@@ -101,17 +101,28 @@ MCP 工具：
 - `search_docs` —— 跨平台搜索「接口/文档」索引，找到某 API 的官方文档入口。
 - `get_latest_changes` —— 最近 N 天变更。
 - `get_stats` —— 数据统计概览。
+- `get_data_health` —— 查询最近成功检查时间、最新变更日期、数据年龄、更新失败、完整性提示，以及是否支持变更监测。
 
-### 按调用路径查询（企业微信 20 接口试点）
+### 按调用路径查询（企业微信 150 个已确认接口）
 
-`search_changes` 支持输入完整调用路径或短名，例如：
+以下六种输入均精确识别「获取员工打卡规则」，返回同一组 3 条变更：
 
 ```
-/cgi-bin/checkin/getcheckinoption   → 命中 3 条变更
-getcheckinoption                    → 等价
-获取员工打卡规则                     → 等价（接口中文名）
+/cgi-bin/checkin/getcheckinoption
+cgi-bin/checkin/getcheckinoption
+getcheckinoption
+https://qyapi.weixin.qq.com/cgi-bin/checkin/getcheckinoption
+https://qyapi.weixin.qq.com/cgi-bin/checkin/getcheckinoption?access_token=TEST_ONLY
+获取员工打卡规则
+```
+
+完整 URL 的查询参数和片段会在解析前剔除，`access_token`、`secret`、`token` 等不会进入返回内容。完整路径与短名只做精确匹配；相似路径（如 `getcheckinoptionX`）不会被误确认。短名对应多个接口时返回候选项。
+
+```
 /cgi-bin/checkin/getcheckinschedulist → 0 条，diagnosis=confirmed_interface_no_changes
 /cgi-bin/xxx/nonexistent            → 0 条，diagnosis=path_not_mapped
+飞书 search_changes                 → diagnosis=not_monitored（仅文档检索）
+最近 30 天但快照过旧                 → coverage_warning + data_freshness
 ```
 
 路径映射数据在 `data/wecom/api_paths.json`（`doc_id → 接口中文名 / 调用路径 / 官方文档 URL`）。
@@ -149,7 +160,7 @@ server/batch_report.py     # 批量接口清单排查 CLI（复用 search_change
 data/wecom/
   index.json               # 企业微信统一索引（722 条变更）
   index.schema.json        # PlatformIndex JSON Schema
-  api_paths.json           # 20 个接口的调用路径映射（试点）
+  api_paths.json           # 150 个已确认接口的调用路径映射（含待核实候选）
 data/feishu/index.json     # 飞书统一索引（3165 条文档）
 data/feishu/index.schema.json
 examples/
@@ -173,7 +184,7 @@ docs/index.html            # landing（给人看的薄壳）
 
 - [x] 企业微信 changelog 抓取 + 解析 + 结构化 JSON + llms.txt + MCP（MVP）
 - [x] 飞书：接入官方 llms.txt，映射到统一 schema（验证「接官方开放能力」路径）
-- [x] 企业微信 20 个真实接口调用路径试点（按路径 / 中文名 / 短名查询变更）
+- [x] 企业微信 150 个官方文档确认接口映射（按路径 / 中文名 / 短名精确查询变更）
 - [x] 批量接口清单排查报告（一次多条路径、凭据剔除、三类结果、原始结果留档）
 - [ ] 复制自抓管道到钉钉、微信小程序、拼多多等
 - [ ] 订阅推送接入 + 全量文档 diff（捕捉 changelog 漏记的字段级变化）
