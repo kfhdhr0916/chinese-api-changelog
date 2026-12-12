@@ -183,7 +183,7 @@
           "type": "string"
         },
         "schema_version": {
-          "default": "1.2",
+          "default": "1.3",
           "description": "schema 版本",
           "title": "Schema Version",
           "type": "string"
@@ -199,6 +199,52 @@
           "description": "变更记录数",
           "title": "Change Count",
           "type": "integer"
+        },
+        "last_checked_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "最近一次成功检查官方来源的时间",
+          "title": "Last Checked At"
+        },
+        "latest_change_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "官方最新一条变更记录的日期，不等于检查日期",
+          "title": "Latest Change Date"
+        },
+        "data_version": {
+          "default": "1",
+          "description": "数据版本，内容变化时递增",
+          "title": "Data Version",
+          "type": "string"
+        },
+        "update_status": {
+          "default": "unknown",
+          "description": "ok / partial / failed / unknown",
+          "title": "Update Status",
+          "type": "string"
+        },
+        "integrity_notes": {
+          "description": "数据完整性提示",
+          "items": {
+            "type": "string"
+          },
+          "title": "Integrity Notes",
+          "type": "array"
         },
         "change_stream_status": {
           "default": "not_monitored",
@@ -231,6 +277,19 @@
           "default": null,
           "description": "变更数据覆盖的最新日期",
           "title": "Date Range End"
+        },
+        "checked_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "checked_at 兼容别名",
+          "title": "Checked At"
         }
       },
       "required": [

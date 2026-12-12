@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-12-13T00:10:32.279435+08:00",
+  "status": "ok",
+  "diff": {
+    "added": 0,
+    "modified": 0,
+    "removed": 0,
+    "suspected_deleted": 0,
+    "baseline": "previous"
+  }
+}

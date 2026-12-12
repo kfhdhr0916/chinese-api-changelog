@@ -1,0 +1,7 @@
+{
+  "checked_at": "2026-12-13T00:14:44.691066+08:00",
+  "status": "failed",
+  "error_type": "RuntimeError",
+  "http_status": null,
+  "message": "更新失败，已保留上一版有效数据"
+}

@@ -7,6 +7,7 @@ from __future__ import annotations
 import asyncio
 import json
 import pathlib
+import sys
 
 from fastmcp import Client
 from fastmcp.client.transports.stdio import StdioTransport
@@ -26,7 +27,7 @@ def _extract_text(result) -> str:
 
 async def main() -> None:
     transport = StdioTransport(
-        command="python", args=["server/mcp_server.py"], cwd=str(ROOT)
+        command=sys.executable, args=["server/mcp_server.py"], cwd=str(ROOT)
     )
     async with Client(transport) as client:
         tools = await client.list_tools()
@@ -75,6 +76,19 @@ async def main() -> None:
         assert "企业微信" in names and "飞书" in names, "应包含两个平台"
         for p in data["platforms"]:
             print(f"  {p['platform_name']}: docs={p['doc_count']} changes={p['change_count']} status={p['change_stream_status']}")
+
+        print("\n=== search_changes(完整 URL + 敏感参数，应剔除) ===")
+        r = await client.call_tool("search_changes", {"query": "https://qyapi.weixin.qq.com/cgi-bin/checkin/getcheckinoption?access_token=TEST_ONLY", "platform": "wecom", "limit": 10})
+        text = _extract_text(r)
+        data = json.loads(text)
+        assert data["total_matches"] == 3
+        assert "TEST_ONLY" not in text and "access_token" not in text
+
+        print("\n=== get_data_health(platform=wecom) ===")
+        r = await client.call_tool("get_data_health", {"platform": "wecom"})
+        data = json.loads(_extract_text(r))
+        assert data["platforms"][0]["supports_change_monitoring"] is True
+        print(f"  mapped={data['platforms'][0]['mapped_interface_count']} latest={data['platforms'][0]['latest_change_date']}")
 
         print("\nALL E2E ASSERTIONS PASSED")
 

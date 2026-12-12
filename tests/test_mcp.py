@@ -1,4 +1,4 @@
-"""MCP 壳单元测试（不依赖解析引擎 src/，只验证 server 对已发布索引数据的查询行为）。
+"""MCP 壳单元测试（不依赖私有解析引擎，只验证 server 对已发布索引数据的查询行为）。
 
 用法：python -m pytest tests/test_mcp.py -v
 """
@@ -68,14 +68,18 @@ def test_no_cross_interface_contamination():
     """同一页面多接口不得错误关联：按路径查询的结果 doc_id 必须全部一致。"""
     paths = json.loads((ROOT / "data" / "wecom" / "api_paths.json").read_text(encoding="utf-8"))
     for doc_id, e in paths.items():
+        if not e.get("verified") or not e.get("path"):
+            continue
+        # 官方目录可能存在同路径别名；只对唯一路径要求单一 doc_id。
+        aliases = [d for d, v in paths.items() if v.get("path") == e.get("path")]
         r = json.loads(ms.search_changes(query=e["path"], limit=100))
         for c in r["results"]:
-            assert c["doc_id"] == doc_id, f"{e['title']} 混入了 doc_id={c['doc_id']} 的变更"
+            assert c["doc_id"] in aliases, f"{e['title']} 混入了 doc_id={c['doc_id']} 的变更"
 
 
 def test_reloads_from_disk():
     """每次调用重读磁盘，不缓存旧版本。"""
-    p1 = ms._load_platforms()
+    p1, _ = ms._load_platforms()
     p1["wecom"]["meta"]["change_count"] = 99999
-    p2 = ms._load_platforms()
+    p2, _ = ms._load_platforms()
     assert p2["wecom"]["meta"]["change_count"] == 722

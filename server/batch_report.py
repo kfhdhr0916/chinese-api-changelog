@@ -26,13 +26,13 @@ import pathlib
 import sys
 from collections import Counter
 from datetime import datetime
-from urllib.parse import urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SERVER_DIR = ROOT / "server"
 sys.path.insert(0, str(SERVER_DIR))
 
 import mcp_server as ms  # noqa: E402
+from query_core import normalize_input, sanitize_text  # noqa: E402
 
 # 三类结果（与 search_changes 的 diagnosis.status 对齐）
 STATUS_CHANGED = "changed"          # total_matches > 0
@@ -47,31 +47,11 @@ STATUS_LABEL = {
 
 
 def normalize_path(raw: str) -> str | None:
-    """把一行输入规范化为 /cgi-bin/... 路径。
-
-    - 空行、以 # 开头的注释行返回 None。
-    - 无论纯路径还是完整 URL，先砍掉查询串(?)与片段(#)，防止 access_token 等凭据
-      进入报告/原始结果/日志。
-    - 兼容完整 URL、裸域名 URL、有无前导斜杠的 cgi-bin 路径。
-    """
+    """兼容旧入口；实际规范化统一由 query_core.normalize_input 完成。"""
     s = (raw or "").strip()
     if not s or s.startswith("#"):
         return None
-    # 先去查询串与片段——这是凭据防泄漏的关键一步
-    s = s.split("#", 1)[0].split("?", 1)[0].strip()
-    if not s:
-        return None
-    # 若含 /cgi-bin/，从该处截断（兼容完整 URL 与裸域名）
-    idx = s.find("/cgi-bin/")
-    if idx >= 0:
-        s = s[idx:]
-    elif "://" in s:
-        s = urlsplit(s).path
-    if not s:
-        return None
-    if not s.startswith("/"):
-        s = "/" + s
-    return s
+    return normalize_input(s) or None
 
 
 def query_path(path: str) -> dict:
@@ -103,14 +83,16 @@ def _meta_lines(meta: dict) -> list[str]:
     end = meta.get("date_range_end") or "未知"
     fetched = meta.get("fetched_at") or "未知"
     generated = meta.get("generated_at") or "未知"
+    checked = meta.get("last_checked_at") or meta.get("checked_at")
+    checked_text = checked if checked else "**未知**（没有成功检查记录时，不以抓取时间冒充）"
     return [
         "## 数据说明",
         "",
         f"- 数据覆盖时间：{start} ~ {end}（索引收录的变更日期范围）",
         f"- 数据抓取时间：{fetched}（官方 changelog 快照抓取时刻）",
         f"- 索引生成时间：{generated}",
-        "- 最近一次成功核对官方来源的时间：**未知**。当前索引仅记录数据抓取与生成时刻，未记录独立的官方来源核对动作；下方每条结论均给出官方回链，供逐条人工核对。",
-        f"- 数据来源：{meta.get('source_url') or '官方 changelog'}",
+        f"- 最近一次成功检查官方来源的时间：{checked_text}",
+        f"- 数据来源：{sanitize_text(meta.get('source_url') or '官方 changelog')}",
         "",
     ]
 
@@ -236,7 +218,10 @@ def generate(input_file: str | pathlib.Path, output_file: str | pathlib.Path,
     """主流程：读清单 -> 逐条查询 -> 写报告 -> 可选写原始结果。返回统计信息。"""
     src = pathlib.Path(input_file)
     paths = _read_paths(src)
-    meta = ms._load_platforms().get("wecom", {}).get("meta", {})
+    loaded, load_errors = ms._load_platforms()
+    meta = loaded.get("wecom", {}).get("meta", {})
+    if "wecom" in load_errors:
+        raise RuntimeError("企业微信索引不可用，已停止生成报告，避免输出误导性空结果")
     records = [query_path(p) for p in paths]
     report = build_report(records, meta)
 

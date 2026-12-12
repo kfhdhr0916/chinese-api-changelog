@@ -6,6 +6,161 @@
 
 # 企业微信（wecom）
 
+> 最近成功检查：2026-12-12T23:56:23.212435+08:00；最新变更日期：2026-10-19；数据版本：1；更新状态：ok。
+
+
+## 已确认调用路径（150 个）
+
+- 客户标签ID的转换 · `/cgi-bin/idconvert/external_tagid` → https://developer.work.weixin.qq.com/document/path/96169
+- 获取配置了客户联系功能的成员列表 · `/cgi-bin/externalcontact/get_follow_user_list` → https://developer.work.weixin.qq.com/document/path/92576
+- 创建预约会议 · `/cgi-bin/meeting/create` → https://developer.work.weixin.qq.com/document/path/93706
+- 获取会议详情 · `/cgi-bin/meeting/get_info` → https://developer.work.weixin.qq.com/document/path/93708
+- 取消预约会议 · `/cgi-bin/meeting/cancel` → https://developer.work.weixin.qq.com/document/path/93709
+- 修改预约会议 · `/cgi-bin/meeting/update` → https://developer.work.weixin.qq.com/document/path/93710
+- 获取成员会议ID列表 · `/cgi-bin/meeting/get_user_meetingid` → https://developer.work.weixin.qq.com/document/path/93707
+- 打开个人聊天窗口schema · `/cgi-bin/get_launch_code` → https://developer.work.weixin.qq.com/document/path/94346
+- 发送日程邮件 · `/cgi-bin/exmail/app/compose_send` → https://developer.work.weixin.qq.com/document/path/97867
+- 分配在职成员的客户 · `/cgi-bin/externalcontact/transfer_customer` → https://developer.work.weixin.qq.com/document/path/94096
+- 查询客户接替状态 · `/cgi-bin/externalcontact/transfer_result` → https://developer.work.weixin.qq.com/document/path/94097
+- 分配在职成员的客户群 · `/cgi-bin/externalcontact/groupchat/onjob_transfer` → https://developer.work.weixin.qq.com/document/path/95742
+- 手机号转外部联系人ID · `/cgi-bin/externalcontact/batch_to_external_userid` → https://developer.work.weixin.qq.com/document/path/92506
+- 会话组件敏感信息隐藏设置 · `/cgi-bin/chatdata/set_hide_sensitiveinfo_config` → https://developer.work.weixin.qq.com/document/path/100055
+- 获取会话存档授权成员列表 · `/cgi-bin/chatdata/get_auth_user_list` → https://developer.work.weixin.qq.com/document/path/99846
+- 审批流程引擎 · `/cgi-bin/corp/getopenapprovaldata` → https://developer.work.weixin.qq.com/document/path/93798
+- 复制/更新模板到企业 · `/cgi-bin/oa/approval/copytemplate` → https://developer.work.weixin.qq.com/document/path/92630
+- 获取审批模板详情 · `/cgi-bin/oa/gettemplatedetail` → https://developer.work.weixin.qq.com/document/path/92631
+- 提交审批申请 · `/cgi-bin/oa/applyevent` → https://developer.work.weixin.qq.com/document/path/92632
+- 获取审批申请详情 · `/cgi-bin/oa/getapprovaldetail` → https://developer.work.weixin.qq.com/document/path/92634
+- 获取企业假期管理配置 · `/cgi-bin/oa/vacation/getcorpconf` → https://developer.work.weixin.qq.com/document/path/94211
+- 获取成员假期余额 · `/cgi-bin/oa/vacation/getuservacationquota` → https://developer.work.weixin.qq.com/document/path/94212
+- 修改成员假期余额 · `/cgi-bin/oa/vacation/setoneuserquota` → https://developer.work.weixin.qq.com/document/path/94213
+- 获取客户朋友圈全部的发表记录 · `/cgi-bin/externalcontact/get_moment_list` → https://developer.work.weixin.qq.com/document/path/93443
+- 企业发表内容到客户的朋友圈 · `/cgi-bin/externalcontact/add_moment_task` → https://developer.work.weixin.qq.com/document/path/95095
+- 停止发表企业朋友圈 · `/cgi-bin/externalcontact/cancel_moment_task` → https://developer.work.weixin.qq.com/document/path/97616
+- 获取客户详情 · `/cgi-bin/externalcontact/get` → https://developer.work.weixin.qq.com/document/path/92265
+- 获取客户列表 · `/cgi-bin/externalcontact/list` → https://developer.work.weixin.qq.com/document/path/92264
+- 批量获取客户详情 · `/cgi-bin/externalcontact/batch/get_by_user` → https://developer.work.weixin.qq.com/document/path/93010
+- 代开发应用external_userid转换 · `/cgi-bin/externalcontact/to_service_external_userid` → https://developer.work.weixin.qq.com/document/path/95195
+- unionid与external_userid的关联 · `/cgi-bin/idconvert/unionid_to_external_userid` → https://developer.work.weixin.qq.com/document/path/101134
+- 管理商品图册 · `/cgi-bin/externalcontact/add_product_album` → https://developer.work.weixin.qq.com/document/path/95131
+- 管理聊天敏感词 · `/cgi-bin/externalcontact/add_intercept_rule` → https://developer.work.weixin.qq.com/document/path/95130
+- 上传附件资源 · `/cgi-bin/media/upload_attachment` → https://developer.work.weixin.qq.com/document/path/95178
+- 获取应用 · `/cgi-bin/agent/get` → https://developer.work.weixin.qq.com/document/path/90363
+- 设置工作台自定义展示 · `/cgi-bin/agent/set_workbench_template` → https://developer.work.weixin.qq.com/document/path/94620
+- 获取应用的接口许可状态 · `/cgi-bin/license/get_app_license_info` → https://developer.work.weixin.qq.com/document/path/95844
+- 增量更新成员 · `/cgi-bin/batch/syncuser` → https://developer.work.weixin.qq.com/document/path/91130
+- 全量覆盖成员 · `/cgi-bin/batch/replaceuser` → https://developer.work.weixin.qq.com/document/path/91131
+- 全量覆盖部门 · `/cgi-bin/batch/replaceparty` → https://developer.work.weixin.qq.com/document/path/91132
+- 获取异步任务结果 · `/cgi-bin/batch/getresult` → https://developer.work.weixin.qq.com/document/path/91133
+- 版本和容量管理 · `/cgi-bin/wedrive/mng_pro_info` → https://developer.work.weixin.qq.com/document/path/95861
+- 创建成员 · `/cgi-bin/user/create` → https://developer.work.weixin.qq.com/document/path/90331
+- 读取成员 · `/cgi-bin/user/get` → https://developer.work.weixin.qq.com/document/path/90332
+- 获取部门成员 · `/cgi-bin/user/simplelist` → https://developer.work.weixin.qq.com/document/path/90336
+- 更新成员 · `/cgi-bin/user/update` → https://developer.work.weixin.qq.com/document/path/90333
+- 删除成员 · `/cgi-bin/user/delete` → https://developer.work.weixin.qq.com/document/path/90334
+- 批量删除成员 · `/cgi-bin/user/batchdelete` → https://developer.work.weixin.qq.com/document/path/90335
+- 获取部门成员详情 · `/cgi-bin/user/list` → https://developer.work.weixin.qq.com/document/path/90337
+- userid与openid互换 · `/cgi-bin/user/convert_to_openid` → https://developer.work.weixin.qq.com/document/path/90338
+- 邀请成员 · `/cgi-bin/batch/invite` → https://developer.work.weixin.qq.com/document/path/91127
+- 邮箱获取userid · `/cgi-bin/user/get_userid_by_email` → https://developer.work.weixin.qq.com/document/path/95892
+- 获取成员ID列表 · `/cgi-bin/user/list_id` → https://developer.work.weixin.qq.com/document/path/96021
+- 获取员工打卡规则 · `/cgi-bin/checkin/getcheckinoption` → https://developer.work.weixin.qq.com/document/path/94204
+- 获取打卡记录数据 · `/cgi-bin/checkin/getcheckindata` → https://developer.work.weixin.qq.com/document/path/94205
+- 获取打卡日报数据 · `/cgi-bin/checkin/getcheckin_daydata` → https://developer.work.weixin.qq.com/document/path/94206
+- 获取打卡月报数据 · `/cgi-bin/checkin/getcheckin_monthdata` → https://developer.work.weixin.qq.com/document/path/94207
+- 获取打卡人员排班信息 · `/cgi-bin/checkin/getcheckinschedulist` → https://developer.work.weixin.qq.com/document/path/94208
+- 为打卡人员排班 · `/cgi-bin/checkin/setcheckinschedulist` → https://developer.work.weixin.qq.com/document/path/94209
+- 获取考勤打卡原始数据 · `/cgi-bin/devicedata/get_checkin_data` → https://developer.work.weixin.qq.com/document/path/96027
+- 设置通讯录同步完成 · `/cgi-bin/sync/contact_sync_success` → https://developer.work.weixin.qq.com/document/path/90584
+- 创建标签 · `/cgi-bin/tag/create` → https://developer.work.weixin.qq.com/document/path/90346
+- 更新标签名字 · `/cgi-bin/tag/update` → https://developer.work.weixin.qq.com/document/path/90347
+- 删除标签 · `/cgi-bin/tag/delete` → https://developer.work.weixin.qq.com/document/path/90348
+- 获取标签成员 · `/cgi-bin/tag/get` → https://developer.work.weixin.qq.com/document/path/90349
+- 增加标签成员 · `/cgi-bin/tag/addtagusers` → https://developer.work.weixin.qq.com/document/path/90350
+- 删除标签成员 · `/cgi-bin/tag/deltagusers` → https://developer.work.weixin.qq.com/document/path/90351
+- 获取标签列表 · `/cgi-bin/tag/list` → https://developer.work.weixin.qq.com/document/path/90352
+- 发送应用消息 · `/cgi-bin/message/send` → https://developer.work.weixin.qq.com/document/path/90372
+- 发送新客户欢迎语 · `/cgi-bin/externalcontact/send_welcome_msg` → https://developer.work.weixin.qq.com/document/path/92599
+- 创建企业群发 · `/cgi-bin/externalcontact/add_msg_template` → https://developer.work.weixin.qq.com/document/path/92698
+- 提醒成员群发 · `/cgi-bin/externalcontact/remind_groupmsg_send` → https://developer.work.weixin.qq.com/document/path/97613
+- 入群欢迎语素材管理 · `/cgi-bin/externalcontact/group_welcome_template/add` → https://developer.work.weixin.qq.com/document/path/93438
+- 获取企业的全部群发记录 · `/cgi-bin/externalcontact/get_groupmsg_list_v2` → https://developer.work.weixin.qq.com/document/path/93439
+- 停止企业群发 · `/cgi-bin/externalcontact/cancel_groupmsg_send` → https://developer.work.weixin.qq.com/document/path/97614
+- 分配离职成员的客户 · `/cgi-bin/externalcontact/resigned/transfer_customer` → https://developer.work.weixin.qq.com/document/path/94100
+- 查询客户接替状态 · `/cgi-bin/externalcontact/resigned/transfer_result` → https://developer.work.weixin.qq.com/document/path/94101
+- 创建收集表 · `/cgi-bin/wedoc/create_form` → https://developer.work.weixin.qq.com/document/path/97466
+- 编辑收集表 · `/cgi-bin/wedoc/modify_form` → https://developer.work.weixin.qq.com/document/path/97824
+- 获取收集表信息 · `/cgi-bin/wedoc/get_form_info` → https://developer.work.weixin.qq.com/document/path/97825
+- 收集表的统计信息查询 · `/cgi-bin/wedoc/get_form_statistic` → https://developer.work.weixin.qq.com/document/path/97826
+- 读取收集表答案 · `/cgi-bin/wedoc/get_form_answer` → https://developer.work.weixin.qq.com/document/path/97827
+- 获取文件列表 · `/cgi-bin/wedrive/file_list` → https://developer.work.weixin.qq.com/document/path/95859
+- 文件分块上传 · `/cgi-bin/wedrive/file_upload_init` → https://developer.work.weixin.qq.com/document/path/98005
+- 新增成员 · `/cgi-bin/wedrive/file_acl_add` → https://developer.work.weixin.qq.com/document/path/95860
+- 新建文档 · `/cgi-bin/wedoc/create_doc` → https://developer.work.weixin.qq.com/document/path/97464
+- 分享文档 · `/cgi-bin/wedoc/doc_share` → https://developer.work.weixin.qq.com/document/path/97748
+- 获取文档基础信息 · `/cgi-bin/wedoc/get_doc_base_info` → https://developer.work.weixin.qq.com/document/path/97747
+- 删除文档 · `/cgi-bin/wedoc/del_doc` → https://developer.work.weixin.qq.com/document/path/97746
+- 重命名文档 · `/cgi-bin/wedoc/rename_doc` → https://developer.work.weixin.qq.com/document/path/97745
+- 编辑文档内容 · `/cgi-bin/wedoc/document/batch_update` → https://developer.work.weixin.qq.com/document/path/98027
+- 获取文档数据 · `/cgi-bin/wedoc/document/get` → https://developer.work.weixin.qq.com/document/path/101188
+- 创建日历 · `/cgi-bin/oa/calendar/add` → https://developer.work.weixin.qq.com/document/path/93702
+- 更新日历 · `/cgi-bin/oa/calendar/update` → https://developer.work.weixin.qq.com/document/path/97783
+- 获取日历详情 · `/cgi-bin/oa/calendar/get` → https://developer.work.weixin.qq.com/document/path/97784
+- 删除日历 · `/cgi-bin/oa/calendar/del` → https://developer.work.weixin.qq.com/document/path/97785
+- 创建日程 · `/cgi-bin/oa/schedule/add` → https://developer.work.weixin.qq.com/document/path/93703
+- 获取日程详情 · `/cgi-bin/oa/schedule/get` → https://developer.work.weixin.qq.com/document/path/97798
+- 更新日程 · `/cgi-bin/oa/schedule/update` → https://developer.work.weixin.qq.com/document/path/97787
+- 新增日程参与者 · `/cgi-bin/oa/schedule/add_attendees` → https://developer.work.weixin.qq.com/document/path/97789
+- 删除日程参与者 · `/cgi-bin/oa/schedule/del_attendees` → https://developer.work.weixin.qq.com/document/path/97794
+- 获取日历下的日程列表 · `/cgi-bin/oa/schedule/get_by_calendar` → https://developer.work.weixin.qq.com/document/path/97796
+- 取消日程 · `/cgi-bin/oa/schedule/del` → https://developer.work.weixin.qq.com/document/path/97799
+- 添加子表 · `/cgi-bin/wedoc/smartsheet/add_sheet` → https://developer.work.weixin.qq.com/document/path/100196
+- 删除子表 · `/cgi-bin/wedoc/smartsheet/delete_sheet` → https://developer.work.weixin.qq.com/document/path/100197
+- 更新子表 · `/cgi-bin/wedoc/smartsheet/update_sheet` → https://developer.work.weixin.qq.com/document/path/100198
+- 查询子表 · `/cgi-bin/wedoc/smartsheet/get_sheet` → https://developer.work.weixin.qq.com/document/path/101182
+- 添加视图 · `/cgi-bin/wedoc/smartsheet/add_view` → https://developer.work.weixin.qq.com/document/path/100199
+- 删除视图 · `/cgi-bin/wedoc/smartsheet/delete_views` → https://developer.work.weixin.qq.com/document/path/100200
+- 查询视图 · `/cgi-bin/wedoc/smartsheet/get_views` → https://developer.work.weixin.qq.com/document/path/101183
+- 更新视图 · `/cgi-bin/wedoc/smartsheet/update_view` → https://developer.work.weixin.qq.com/document/path/100201
+- 添加字段 · `/cgi-bin/wedoc/smartsheet/add_fields` → https://developer.work.weixin.qq.com/document/path/100202
+- 删除字段 · `/cgi-bin/wedoc/smartsheet/delete_fields` → https://developer.work.weixin.qq.com/document/path/100203
+- 更新字段 · `/cgi-bin/wedoc/smartsheet/update_fields` → https://developer.work.weixin.qq.com/document/path/100204
+- 查询字段 · `/cgi-bin/wedoc/smartsheet/get_fields` → https://developer.work.weixin.qq.com/document/path/101184
+- 添加记录 · `/cgi-bin/wedoc/smartsheet/add_records` → https://developer.work.weixin.qq.com/document/path/100223
+- 删除记录 · `/cgi-bin/wedoc/smartsheet/delete_records` → https://developer.work.weixin.qq.com/document/path/100206
+- 更新记录 · `/cgi-bin/wedoc/smartsheet/update_records` → https://developer.work.weixin.qq.com/document/path/100207
+- 查询记录 · `/cgi-bin/wedoc/smartsheet/get_records` → https://developer.work.weixin.qq.com/document/path/101185
+- 新建空间 · `/cgi-bin/wedrive/space_create` → https://developer.work.weixin.qq.com/document/path/95857
+- 重命名空间 · `/cgi-bin/wedrive/space_rename` → https://developer.work.weixin.qq.com/document/path/97872
+- 添加成员/部门 · `/cgi-bin/wedrive/space_acl_add` → https://developer.work.weixin.qq.com/document/path/95858
+- 获取表格数据 · `/cgi-bin/wedoc/spreadsheet/get_sheet_range_data` → https://developer.work.weixin.qq.com/document/path/98030
+- 获取表格行列信息 · `/cgi-bin/wedoc/spreadsheet/get_sheet_properties` → https://developer.work.weixin.qq.com/document/path/98031
+- 调起电子发票 · `/cgi-bin/ticket/get` → https://developer.work.weixin.qq.com/document/path/90526
+- 上传临时素材 · `/cgi-bin/media/upload` → https://developer.work.weixin.qq.com/document/path/90389
+- 获取临时素材 · `/cgi-bin/media/get` → https://developer.work.weixin.qq.com/document/path/90390
+- 获取高清语音素材 · `/cgi-bin/media/get/jssdk` → https://developer.work.weixin.qq.com/document/path/90391
+- 上传图片 · `/cgi-bin/media/uploadimg` → https://developer.work.weixin.qq.com/document/path/90392
+- 异步上传临时素材 · `/cgi-bin/media/upload_by_url` → https://developer.work.weixin.qq.com/document/path/97126
+- 获取「客户数据统计」企业汇总数据 · `/cgi-bin/kf/get_corp_statistic` → https://developer.work.weixin.qq.com/document/path/95492
+- 获取「客户数据统计」接待人员明细数据 · `/cgi-bin/kf/get_servicer_statistic` → https://developer.work.weixin.qq.com/document/path/95493
+- 客户联系「联系我」管理 · `/cgi-bin/externalcontact/add_contact_way` → https://developer.work.weixin.qq.com/document/path/95724
+- 获客链接管理 · `/cgi-bin/externalcontact/customer_acquisition/list_link` → https://developer.work.weixin.qq.com/document/path/97394
+- 获取由获客链接添加的客户信息 · `/cgi-bin/externalcontact/customer_acquisition/customer` → https://developer.work.weixin.qq.com/document/path/97395
+- 获客助手额度管理与使用统计 · `/cgi-bin/externalcontact/customer_acquisition_quota` → https://developer.work.weixin.qq.com/document/path/97396
+- 查询链接使用详情 · `/cgi-bin/externalcontact/customer_acquisition/statistic` → https://developer.work.weixin.qq.com/document/path/99483
+- 获取代支付流水 · `/cgi-bin/service/customer_acquisition/get_bill_list` → https://developer.work.weixin.qq.com/document/path/99602
+- 生成代支付key · `/cgi-bin/externalcontact/customer_acquisition/create_once_key` → https://developer.work.weixin.qq.com/document/path/99603
+- 获取组件授权信息 · `/cgi-bin/externalcontact/customer_acquisition/get_comp_auth_info` → https://developer.work.weixin.qq.com/document/path/99610
+- 获取文档权限信息 · `/cgi-bin/wedoc/doc_get_auth` → https://developer.work.weixin.qq.com/document/path/97465
+- 修改文档加入规则 · `/cgi-bin/wedoc/mod_doc_join_rule` → https://developer.work.weixin.qq.com/document/path/97804
+- 修改文档成员与权限 · `/cgi-bin/wedoc/mod_doc_member` → https://developer.work.weixin.qq.com/document/path/97805
+- 修改文档安全设置 · `/cgi-bin/wedoc/mod_doc_safty_setting` → https://developer.work.weixin.qq.com/document/path/97807
+- 创建部门 · `/cgi-bin/department/create` → https://developer.work.weixin.qq.com/document/path/90341
+- 获取部门列表 · `/cgi-bin/department/list` → https://developer.work.weixin.qq.com/document/path/90344
+- 更新部门 · `/cgi-bin/department/update` → https://developer.work.weixin.qq.com/document/path/90342
+- 删除部门 · `/cgi-bin/department/delete` → https://developer.work.weixin.qq.com/document/path/90343
+- 获取子部门ID列表 · `/cgi-bin/department/simplelist` → https://developer.work.weixin.qq.com/document/path/95406
+- 获取单个部门详情 · `/cgi-bin/department/get` → https://developer.work.weixin.qq.com/document/path/95407
 ## 变更记录（722 条，2021-06-03 ~ 2026-10-19）
 
 
@@ -855,6 +1010,8 @@
 - 深色模式指引（其他）→ https://developer.work.weixin.qq.com/document/path/93262#30589
 
 # 飞书（feishu）
+
+> 最近成功检查：2026-12-13T00:10:32.279435+08:00；最新变更日期：无/未监测；数据版本：1；更新状态：ok。
 
 
 ## 文档索引（3165 条）

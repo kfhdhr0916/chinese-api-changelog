@@ -75,7 +75,9 @@ def test_report_header_meta():
     report = br.build_report(records, meta)
     assert "数据覆盖时间" in report
     assert meta["date_range_start"] in report and meta["date_range_end"] in report
-    assert "最近一次成功核对官方来源的时间：**未知**" in report
+    assert "最近一次成功检查官方来源的时间：" in report
+    if not (meta.get("last_checked_at") or meta.get("checked_at")):
+        assert "未知" in report
 
 
 def test_report_has_three_sections():

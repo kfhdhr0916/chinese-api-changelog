@@ -3,14 +3,20 @@
     "platform": "feishu",
     "platform_name": "飞书",
     "source_url": "https://open.feishu.cn/llms.txt",
-    "fetched_at": "2026-12-04T23:55:06.412641+08:00",
-    "generated_at": "2026-12-04T23:55:06.259059+08:00",
-    "schema_version": "1.2",
+    "fetched_at": "2026-12-13T00:10:32.279435+08:00",
+    "generated_at": "2026-12-13T00:10:32.289153+08:00",
+    "schema_version": "1.3",
     "doc_count": 3165,
     "change_count": 0,
+    "last_checked_at": "2026-12-13T00:10:32.279435+08:00",
+    "latest_change_date": null,
+    "data_version": "1",
+    "update_status": "ok",
+    "integrity_notes": [],
     "change_stream_status": "not_monitored",
     "date_range_start": null,
-    "date_range_end": null
+    "date_range_end": null,
+    "checked_at": "2026-12-13T00:10:32.279435+08:00"
   },
   "docs": [
     {
